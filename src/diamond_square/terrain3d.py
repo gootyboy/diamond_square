@@ -12,7 +12,7 @@ from .filter_funcs import *
 from .terrain_saving import _TerrainSaving as _TerrainSaving
 import math
 
-def draw_panda3d_box(obj: Panda3DBase, width: float = 1, height: float = 1, depth: float = 1, pos: tuple[float, float, float] = (0, 0, 0), color: tuple[int, int, int] = (0, 0, 0)) -> NodePath:
+def draw_panda3d_box(obj, width: float = 1, height: float = 1, depth: float = 1, pos: tuple[float, float, float] = (0, 0, 0), color: tuple[int, int, int] = (0, 0, 0)) -> NodePath:
     """
     Draws a 3D Rectangular Prism in Panda3D
 
@@ -289,7 +289,12 @@ class Terrain3D:
             for x, h in enumerate(row):
                 world_x = x * self.scale * 0.5 + self.pos[0]
                 world_y = y * self.scale * 0.5 + self.pos[1]
-                if filter_func(self, (world_x, world_y)):
+                if filter_func is not None:
+                    if filter_func(self, (world_x, world_y)):
+                        color = self.biome.height_to_color(h)
+                        height = self.biome.height_to_3d(h)
+                        draw_panda3d_box(obj, self.scale, height, self.scale, (world_x, world_y, self.pos[2]), color)
+                else:
                     color = self.biome.height_to_color(h)
                     height = self.biome.height_to_3d(h)
                     draw_panda3d_box(obj, self.scale, height, self.scale, (world_x, world_y, self.pos[2]), color)

@@ -4,8 +4,8 @@ build-backend = "hatchling.build"
 
 [project]
 name = "diamond_square"
-version = "1.2.4"
-description = "A package which can draw terrains (2D and 3D) and interactive terrains (2D and 3D) using the Diamond Square Algorithm in pgzero, pygame, and panda3d. Uses C for fast rendering."
+version = "1.2.5"
+description = "A package which can draw terrains and interactive terrains in 2D and 3D using the Diamond Square Algorithm in pgzero, pygame, and panda3d. Uses C for fast rendering."
 readme = "README.md"
 requires-python = ">3.9"
 license = "MIT"
